@@ -85,7 +85,7 @@
                     { book: "First Flight", num: 4, title: "From the Diary of Anne Frank", parts: [] },
                     { book: "First Flight", num: 5, title: "Glimpses of India", parts: [] },
                     { book: "First Flight", num: 6, title: "Mijbil the Otter", parts: [] },
-                    { book: "First Flight", num: 7, title: "Madam Rides the Bus", parts: [] },
+                    { book: "First Flight", num: 7, title: "Madam Rides the Bus", parts: ["1WSh5Kurn_YtJkQR7aacVqO3-eMfEvB44"] },
                     { book: "First Flight", num: 8, title: "The Sermon at Benares", parts: ["1nel7U6zEgHoCdG2dr8vQgrhbBjEsavnF"] },
                     { book: "First Flight", num: 9, title: "The Proposal", parts: [] },
                     { book: "Footprints Without Feet", num: 1, title: "A Triumph of Surgery", parts: [] },
@@ -387,9 +387,9 @@
                                 <div>
                                     ${v.parts.length > 1 ? `<p class="text-xs text-gray-500 mb-2 uppercase tracking-widest">Part ${i + 1}</p>` : ''}
                                     <div class="relative w-full aspect-video bg-black rounded-xl overflow-hidden border border-white/10">
-                                        <iframe src="https://drive.google.com/file/d/${id}/preview" class="absolute inset-0 w-full h-full" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                                        <iframe src="https://drive.google.com/file/d/${id}/preview?authuser=9dhairy%40gmail.com" class="absolute inset-0 w-full h-full" allow="autoplay; fullscreen" allowfullscreen></iframe>
                                     </div>
-                                    <a href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener" class="text-xs text-indigo-400 mt-2 inline-block">Open in Drive</a>
+                                    <div class="mt-3 flex flex-wrap items-center gap-3 text-xs text-gray-400"><a href="https://drive.google.com/file/d/${id}/view?authuser=9dhairy%40gmail.com" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full bg-indigo-600 text-white font-medium">Not playing? Open in Drive</a><span>Sign in to 9dhairy@gmail.com in this browser. If it asks you to choose an account, pick 9dhairy.</span></div>
                                 </div>`).join('')}
                         </div>`;
                     return;
