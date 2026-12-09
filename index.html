@@ -78,6 +78,26 @@
             },
             // The Educational Content
             ncert: {
+                class10: [
+                    { book: "First Flight", num: 1, title: "A Letter to God", parts: [] },
+                    { book: "First Flight", num: 2, title: "Nelson Mandela: Long Walk to Freedom", parts: [] },
+                    { book: "First Flight", num: 3, title: "Two Stories about Flying", parts: [] },
+                    { book: "First Flight", num: 4, title: "From the Diary of Anne Frank", parts: [] },
+                    { book: "First Flight", num: 5, title: "Glimpses of India", parts: [] },
+                    { book: "First Flight", num: 6, title: "Mijbil the Otter", parts: [] },
+                    { book: "First Flight", num: 7, title: "Madam Rides the Bus", parts: [] },
+                    { book: "First Flight", num: 8, title: "The Sermon at Benares", parts: ["1nel7U6zEgHoCdG2dr8vQgrhbBjEsavnF"] },
+                    { book: "First Flight", num: 9, title: "The Proposal", parts: [] },
+                    { book: "Footprints Without Feet", num: 1, title: "A Triumph of Surgery", parts: [] },
+                    { book: "Footprints Without Feet", num: 2, title: "The Thief's Story", parts: [] },
+                    { book: "Footprints Without Feet", num: 3, title: "The Midnight Visitor", parts: ["1-bF2MwmBDj6GjS2Y7Z4FONd_WslpZBkf"] },
+                    { book: "Footprints Without Feet", num: 4, title: "A Question of Trust", parts: ["1WEZdswP9ktgQg1x70cRIsV0wsb42NJJ6"] },
+                    { book: "Footprints Without Feet", num: 5, title: "Footprints Without Feet", parts: ["1zQX4qKt9inH9p5wyUAB5U8QCW09PTRvC"] },
+                    { book: "Footprints Without Feet", num: 6, title: "The Making of a Scientist", parts: ["1pWXX9VL_WCEKKBf9J6JbE1waxDhOPEgs"] },
+                    { book: "Footprints Without Feet", num: 7, title: "The Necklace", parts: ["1LlAmk7ZMs2btqYjX2HyVAwxsZJuEpwzW"] },
+                    { book: "Footprints Without Feet", num: 8, title: "Bholi", parts: ["1vyM7fY3n3V0cixFjD3Sy9PXQMGu92qK5"] },
+                    { book: "Footprints Without Feet", num: 9, title: "The Book That Saved the Earth", parts: ["1ztB6dSc_h9UeBIe2l7-xIhnWZVCVsTV1"] }
+                ],
                 class9: [
                     {
                         id: "chapter-5",
@@ -197,14 +217,14 @@
                 // Generate 12 Class Tiles
                 for(let i = 1; i <= 12; i++) {
                     const isClass9 = i === 9;
-                    const isActive = isClass9; // ONLY Class 9 is active
+                    const isActive = isClass9 || i === 10; // Classes 9 and 10 are active
                     
                     // Styling logic
                     const activeClasses = "bg-gray-800/50 hover:bg-gray-800 border-indigo-500/30 hover:border-indigo-500 shadow-lg shadow-indigo-500/10 cursor-pointer transform hover:scale-[1.02]";
                     const inactiveClasses = "bg-gray-900/20 border-white/5 opacity-30 cursor-not-allowed grayscale";
                     
                     const clickAction = isActive ? `onclick="app.navigateTo('class', ${i})"` : '';
-                    const dotHtml = isClass9 ? '<span class="absolute top-3 right-3 w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_#22c55e]"></span>' : '';
+                    const dotHtml = (isClass9 || i === 10) ? '<span class="absolute top-3 right-3 w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_#22c55e]"></span>' : '';
                     const statusText = isActive ? '<span class="text-[10px] text-green-400 font-mono mt-1">Available Now</span>' : '<span class="text-[10px] text-gray-600 font-mono mt-1">Coming Soon</span>';
 
                     gridHtml += `
@@ -249,6 +269,7 @@
              * VIEW 2: CLASS LIST (Chapter List)
              */
             renderClass(container) {
+                if (this.selectedClass === 10) { return this.renderClass10(container); }
                 const videos = this.selectedClass === 9 ? VIDEO_DATA.ncert.class9 : [];
                 
                 let contentHtml = '';
@@ -309,6 +330,42 @@
                 `;
             },
 
+            renderClass10(container) {
+                let html = '';
+                ['First Flight', 'Footprints Without Feet'].forEach(book => {
+                    html += `<h3 class="text-sm uppercase tracking-widest text-indigo-400 mt-8 mb-3">${book}</h3>`;
+                    VIDEO_DATA.ncert.class10.forEach((ch, idx) => {
+                        if (ch.book !== book) return;
+                        const ready = ch.parts.length > 0;
+                        const badge = ready
+                            ? `<span class="text-[10px] font-mono text-green-400 bg-gray-900 px-2 py-1 rounded border border-white/5 whitespace-nowrap">${ch.parts.length > 1 ? ch.parts.length + ' parts' : 'Video'}</span>`
+                            : `<span class="text-[10px] font-mono text-gray-500 bg-gray-900 px-2 py-1 rounded border border-white/5 whitespace-nowrap">Coming soon</span>`;
+                        html += `
+                            <div ${ready ? `onclick="app.loadChapter10(${idx})"` : ''} class="p-4 rounded-xl border border-white/5 bg-gray-800/30 flex items-center gap-4 transition-all mb-3 ${ready ? 'cursor-pointer hover:bg-gray-800 hover:border-indigo-500/30' : 'opacity-50'}">
+                                <div class="w-10 h-10 rounded-lg bg-indigo-600/20 text-indigo-300 flex items-center justify-center font-bold">${ch.num}</div>
+                                <h4 class="flex-1 font-semibold text-white truncate">${ch.title}</h4>
+                                ${badge}
+                            </div>`;
+                    });
+                });
+                container.innerHTML = `
+                    <div class="animate-fade-in max-w-4xl mx-auto px-4">
+                        <div class="flex items-center gap-6 mb-4 p-6 bg-gradient-to-r from-indigo-900/20 to-transparent rounded-2xl border border-white/5">
+                            <div class="w-20 h-20 rounded-2xl bg-indigo-600 flex items-center justify-center text-3xl font-bold text-white shadow-lg shadow-indigo-600/20">10</div>
+                            <div>
+                                <h2 class="text-3xl font-bold text-white">Class 10 English</h2>
+                                <p class="text-gray-400 mt-1 flex items-center gap-2 text-sm"><i data-lucide="book" class="w-4 h-4"></i> NCERT Curriculum &bull; First Flight &amp; Footprints Without Feet</p>
+                            </div>
+                        </div>
+                        ${html}
+                    </div>`;
+            },
+
+            loadChapter10(idx) {
+                const ch = VIDEO_DATA.ncert.class10[idx];
+                this.navigateTo('player', { title: ch.title, desc: ch.book + ' \u2022 Chapter ' + ch.num, parts: ch.parts });
+            },
+
             loadVideo(idx) {
                 const video = VIDEO_DATA.ncert.class9[idx];
                 this.navigateTo('player', video);
@@ -318,6 +375,25 @@
              * VIEW 3: PLAYER (Video Focus)
              */
             renderPlayer(container) {
+                if (this.selectedVideo.parts) {
+                    const v = this.selectedVideo;
+                    container.innerHTML = `
+                        <div class="max-w-5xl mx-auto px-4 animate-fade-in space-y-6">
+                            <div class="bg-gray-900/50 p-6 rounded-2xl border border-white/5">
+                                <h1 class="text-2xl font-bold text-white mb-2">${v.title}</h1>
+                                <p class="text-gray-400 text-sm">${v.desc}</p>
+                            </div>
+                            ${v.parts.map((id, i) => `
+                                <div>
+                                    ${v.parts.length > 1 ? `<p class="text-xs text-gray-500 mb-2 uppercase tracking-widest">Part ${i + 1}</p>` : ''}
+                                    <div class="relative w-full aspect-video bg-black rounded-xl overflow-hidden border border-white/10">
+                                        <iframe src="https://drive.google.com/file/d/${id}/preview" class="absolute inset-0 w-full h-full" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                                    </div>
+                                    <a href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener" class="text-xs text-indigo-400 mt-2 inline-block">Open in Drive</a>
+                                </div>`).join('')}
+                        </div>`;
+                    return;
+                }
                 container.innerHTML = `
                     <div class="max-w-5xl mx-auto px-4 animate-fade-in">
                         ${this.getBlurryLoaderHtml(this.selectedVideo.videoId, this.selectedVideo.title)}
